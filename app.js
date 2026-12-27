@@ -300,7 +300,7 @@ function lab() {
           "</small></span></button>",
       )
       .join("") +
-    '</div><p class="hint">Choose a step or follow the investigation from trace to review.</p></aside><section id="panel" class="card" tabindex="-1">' +
+    '</div><p class="hint">Follow the simulated case or <a href="#repair">try a real bug fix →</a>.</p></aside><section id="panel" class="card" tabindex="-1">' +
     panel(c) +
     "</section></div>"
   );
@@ -412,7 +412,9 @@ function reset() {
   result = decision = "";
 }
 function render(focus = false) {
-  const tab = ["analytics", "architecture"].includes(location.hash.slice(1))
+  const tab = ["analytics", "architecture", "repair"].includes(
+    location.hash.slice(1),
+  )
     ? location.hash.slice(1)
     : "investigation";
   document
@@ -422,6 +424,18 @@ function render(focus = false) {
         ? a.setAttribute("aria-current", "page")
         : a.removeAttribute("aria-current"),
     );
+  $("#mode").textContent =
+    tab === "repair"
+      ? "Real package defect · Browser checks"
+      : tab === "analytics"
+        ? "Recorded pilot measurements"
+        : tab === "architecture"
+          ? "Self-hosted system overview"
+          : "Simulated incidents · No external actions";
+  if (tab === "repair") {
+    repairLab.mount(content);
+    return;
+  }
   content.innerHTML =
     tab === "analytics"
       ? analytics()
@@ -442,7 +456,7 @@ content.onchange = (e) => {
 };
 content.onclick = (e) => {
   const b = e.target.closest("button");
-  if (!b) return;
+  if (!b || location.hash === "#repair") return;
   const a = b.dataset.action;
   if (b.dataset.stage !== undefined) stage = Number(b.dataset.stage);
   if (a === "reset") reset();

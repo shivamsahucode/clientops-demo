@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Explore the ClientOps portfolio. Trace four simulated incidents, inspect evidence and review fixes in a self-contained interactive demo."
+      content="Explore the ClientOps portfolio. Test a real duration-formatting repair in your browser and explore four simulated incident investigations."
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -13,8 +13,9 @@
     />
     <title>ClientOps · Interactive incident lab</title>
     <link rel="icon" href="./mark.svg" />
-    <link rel="stylesheet" href="./style.css" />
-    <script defer src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css?v=36" />
+    <script defer src="./repair.js?v=36"></script>
+    <script defer src="./app.js?v=36"></script>
   </head>
   <body>
     <header>
@@ -24,7 +25,7 @@
         >
         <nav aria-label="Portfolio">
           <a href="#investigation">Investigation</a
-          ><a href="#analytics">Analytics</a
+          ><a href="#repair">Repair lab</a><a href="#analytics">Analytics</a
           ><a href="#architecture">Architecture</a>
         </nav>
         <button id="tour">
@@ -37,7 +38,7 @@
     <main class="wrap">
       <div class="context">
         <span class="pill">Interactive demo</span
-        ><span>Simulated incidents · No external actions</span>
+        ><span id="mode">Simulated incidents · No external actions</span>
       </div>
       <div id="content"></div>
       <noscript>Enable JavaScript to explore the interactive lab.</noscript>

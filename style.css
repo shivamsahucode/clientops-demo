@@ -645,3 +645,128 @@ dialog p {
     min-width: 0;
   }
 }
+
+.repair-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 22px;
+}
+.compare36 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+.compare36 div {
+  background: #ffffff0f;
+  padding: 16px;
+  border-radius: 10px;
+}
+.compare36 strong {
+  display: block;
+  color: #ffa9b3;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+.compare36 div + div strong {
+  color: #79f1ce;
+}
+.source36,
+.source36:hover {
+  color: #c5caff;
+  text-decoration: underline;
+}
+.repair-grid p {
+  font-size: 14px;
+}
+#duration {
+  display: block;
+  width: 100%;
+  font:
+    600 20px Inter,
+    system-ui;
+  color: var(--ink);
+  padding: 12px;
+  border: 1px solid #cdd5e5;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+.samples36 {
+  margin-bottom: 26px;
+  gap: 6px;
+}
+.samples36 button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.samples36 [aria-pressed="true"] {
+  color: var(--violet);
+  border-color: var(--violet);
+  background: #eeecff;
+}
+.repair-grid small a,
+.rail .hint a,
+.outcomes36 a {
+  color: var(--violet);
+  text-decoration: underline;
+}
+.record36 {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 22px;
+}
+.record36 ol {
+  padding-left: 20px;
+}
+.record36 li {
+  margin: 12px 0;
+}
+.record36 li::marker {
+  color: var(--violet);
+  font-weight: 700;
+}
+.score36 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 13px;
+}
+.score36 strong {
+  color: #097256;
+}
+.outcomes36 {
+  margin-top: 22px;
+}
+.outcomes36 details {
+  margin: 15px 0;
+}
+@media (max-width: 850px) {
+  .repair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .compare36 div {
+    padding: 10px;
+  }
+  .compare36 {
+    gap: 6px;
+  }
+  .repair-grid pre {
+    padding: 14px;
+    font-size: 12px;
+  }
+  nav {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    font-size: 11px;
+  }
+  .compare36 {
+    grid-template-columns: 1fr;
+  }
+}
