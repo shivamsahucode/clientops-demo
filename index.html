@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore the ClientOps portfolio. Trace four simulated incidents, inspect evidence and review fixes in a self-contained interactive demo."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ClientOps · Interactive incident lab</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#investigation"
+          ><img src="./mark.svg" width="34" height="34" alt="" />ClientOps</a
+        >
+        <nav aria-label="Portfolio">
+          <a href="#investigation">Investigation</a
+          ><a href="#analytics">Analytics</a
+          ><a href="#architecture">Architecture</a>
+        </nav>
+        <button id="tour">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4l13 8-13 8z" /></svg
+          >Watch demo
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="context">
+        <span class="pill">Interactive demo</span
+        ><span>Simulated incidents · No external actions</span>
+      </div>
+      <div id="content"></div>
+      <noscript>Enable JavaScript to explore the interactive lab.</noscript>
+    </main>
+    <footer class="wrap">
+      <span
+        >ClientOps <span> / </span> Portfolio by
+        <a href="https://github.com/shivamsahucode">shivamsahucode ↗</a></span
+      ><a href="https://github.com/shivamsahucode/clientops-demo"
+        >Demo source ↗</a
+      >
+    </footer>
+    <dialog id="movies" aria-labelledby="movieTitle">
+      <form method="dialog"><button aria-label="Close videos">×</button></form>
+      <h2 id="movieTitle">Workspace walkthroughs</h2>
+      <div class="buttons">
+        <button data-clip="setup">Company setup</button
+        ><button data-clip="review">Incident review</button>
+      </div>
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        aria-label="Silent dashboard walkthrough"
+      ></video>
+      <p id="transcript"></p>
+    </dialog>
+  </body>
+</html>
